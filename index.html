@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>नवी मुंबई फ्लेमिंगो मित्र - फ्युचरिस्टिक किऑस्क</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #426d69 0%, #15545b 48%, #062c40 100%);
+            user-select: none;
+            color: white;
+        }
+
+        #creek-atmosphere {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                repeating-conic-gradient(from -32deg at 52% 2%, rgba(255, 224, 159, 0.065) 0deg 2deg, transparent 2deg 18deg),
+                radial-gradient(ellipse at 52% 8%, rgba(255, 219, 156, 0.48) 0%, rgba(191, 208, 154, 0.12) 25%, transparent 48%),
+                radial-gradient(ellipse 42% 17% at 13% 61%, rgba(28, 91, 67, 0.72), transparent 100%),
+                radial-gradient(ellipse 44% 19% at 88% 62%, rgba(31, 98, 70, 0.68), transparent 100%),
+                radial-gradient(ellipse at 0% 44%, rgba(8, 41, 38, 0.68) 0%, rgba(21, 86, 65, 0.28) 24%, transparent 48%),
+                radial-gradient(ellipse at 100% 44%, rgba(8, 41, 38, 0.7) 0%, rgba(24, 82, 63, 0.26) 25%, transparent 49%),
+                linear-gradient(180deg, #4c8580 0%, #34726e 32%, #14545b 57%, #08707a 76%, #052b40 100%);
+        }
+
+        #creek-atmosphere::before {
+            content: "";
+            position: absolute;
+            inset: -10%;
+            background:
+                linear-gradient(116deg, transparent 16%, rgba(255, 229, 168, 0.12) 34%, transparent 44%),
+                linear-gradient(72deg, transparent 42%, rgba(255, 229, 168, 0.09) 54%, transparent 63%),
+                radial-gradient(ellipse at 18% 38%, rgba(151, 210, 149, 0.18), transparent 34%),
+                radial-gradient(ellipse at 81% 34%, rgba(164, 213, 152, 0.16), transparent 36%),
+                linear-gradient(180deg, transparent 43%, rgba(198, 236, 213, 0.13) 61%, transparent 76%);
+            filter: blur(22px);
+        }
+
+        #creek-atmosphere::after {
+            content: "";
+            position: absolute;
+            left: -20%;
+            right: -20%;
+            bottom: -12%;
+            height: 46%;
+            background:
+                linear-gradient(180deg, transparent, rgba(55, 199, 186, 0.1) 35%, transparent),
+                repeating-radial-gradient(ellipse at 50% 110%, transparent 0 30px, rgba(144, 255, 231, 0.16) 32px 34px, transparent 36px 70px);
+            opacity: 0.65;
+            animation: water-shimmer 24s ease-in-out infinite alternate;
+        }
+
+        @keyframes water-shimmer {
+            from { transform: translateX(-3%); }
+            to { transform: translateX(3%); }
+        }
+
+        /* फ्युचरिस्टिक निऑन फ्रेम बॉर्डर */
+        #hud-frame {
+            position: fixed;
+            inset: 12px;
+            border: 2px solid rgba(0, 240, 255, 0.5);
+            border-radius: 30px;
+            box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.3);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* टॉप हेडर */
+        #top-header {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 5;
+            background: rgba(5, 25, 35, 0.7);
+            backdrop-filter: blur(10px) saturate(135%);
+            -webkit-backdrop-filter: blur(10px) saturate(135%);
+            padding: 12px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            width: 85%;
+            max-width: 600px;
+        }
+        #top-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #00f0ff;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+            letter-spacing: 0.5px;
+        }
+        #top-header p {
+            margin: 4px 0 0 0;
+            font-size: 13px;
+            color: #a8e6cf;
+            letter-spacing: 1px;
+        }
+
+        /* बॉटम कंट्रोल पॅनेल */
+        #ui-container {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 650px;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* गुलाबी निऑन स्पीच बबल */
+        #speech-bubble {
+            background: linear-gradient(135deg, rgba(255, 139, 184, 0.38), rgba(117, 43, 82, 0.34));
+            backdrop-filter: blur(12px) saturate(145%);
+            -webkit-backdrop-filter: blur(12px) saturate(145%);
+            border: 1px solid rgba(255, 208, 228, 0.54);
+            border-radius: 22px;
+            padding: 13px 20px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 8px 28px rgba(11, 33, 40, 0.24), inset 0 1px rgba(255, 255, 255, 0.24);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* ४ ग्लास बटन्सची ग्रिड */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .futuristic-btn {
+            background: rgba(15, 48, 54, 0.34);
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            border: 1px solid rgba(198, 245, 239, 0.36);
+            color: white;
+            padding: 13px 12px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(2, 20, 30, 0.2), inset 0 1px rgba(255, 255, 255, 0.12);
+        }
+
+        .futuristic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(103, 233, 217, 0.36);
+        }
+
+        .btn-mic { border-color: rgba(110, 231, 228, 0.48); box-shadow: inset 0 0 12px rgba(95, 220, 213, 0.12); }
+        .btn-info { border-color: rgba(255, 218, 154, 0.48); box-shadow: inset 0 0 12px rgba(255, 218, 154, 0.1); }
+        .btn-eco { border-color: rgba(156, 222, 173, 0.48); box-shadow: inset 0 0 12px rgba(111, 202, 141, 0.1); }
+        .btn-clean { border-color: rgba(255, 165, 185, 0.48); box-shadow: inset 0 0 12px rgba(255, 135, 165, 0.1); }
+        .btn-quiz {
+            grid-column: 1 / -1;
+            border-color: rgba(205, 183, 255, 0.55);
+            box-shadow: inset 0 0 14px rgba(173, 146, 255, 0.15);
+        }
+
+        .listening {
+            animation: pulse 1.2s infinite;
+            background: rgba(0, 240, 255, 0.3) !important;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 240, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+        }
+
+        #ambient-toggle, #gallery-tab {
+            position: fixed;
+            z-index: 15;
+            color: #f3fffb;
+            background: rgba(10, 43, 49, 0.58);
+            border: 1px solid rgba(198, 245, 239, 0.42);
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            box-shadow: 0 8px 24px rgba(1, 21, 29, 0.22), inset 0 1px rgba(255, 255, 255, 0.12);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #ambient-toggle {
+            top: 18px;
+            right: 20px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+        }
+
+        #ambient-toggle[aria-pressed="true"] {
+            border-color: rgba(255, 226, 158, 0.72);
+            box-shadow: 0 0 20px rgba(255, 218, 145, 0.24);
+        }
+
+        #gallery-tab {
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            padding: 14px 10px;
+            border-radius: 14px 0 0 14px;
+            writing-mode: vertical-rl;
+            letter-spacing: 0.3px;
+        }
+
+        #gallery-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 19;
+            display: none;
+            background: rgba(0, 17, 24, 0.34);
+            backdrop-filter: blur(3px);
+        }
+
+        #gallery-backdrop.is-open { display: block; }
+
+        #gallery-panel {
+            position: fixed;
+            z-index: 20;
+            top: 0;
+            right: 0;
+            width: min(390px, 90vw);
+            height: 100vh;
+            height: 100dvh;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            color: #f3fffb;
+            background: linear-gradient(145deg, rgba(13, 55, 60, 0.9), rgba(7, 31, 42, 0.88));
+            border-left: 1px solid rgba(196, 245, 231, 0.34);
+            box-shadow: -16px 0 44px rgba(0, 12, 20, 0.28);
+            backdrop-filter: blur(20px) saturate(145%);
+            -webkit-backdrop-filter: blur(20px) saturate(145%);
+            transform: translateX(105%);
+            transition: transform 0.32s ease;
+            pointer-events: none;
+        }
+
+        #gallery-panel.is-open {
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .panel-heading h2, .quiz-dialog h2 {
+            margin: 0;
+            font-size: 21px;
+            color: #d7fff1;
+        }
+
+        .panel-heading p {
+            margin: 5px 0 0;
+            color: rgba(237, 255, 247, 0.76);
+            font-size: 13px;
+        }
+
+        .icon-close, .quiz-close {
+            flex: 0 0 auto;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 50%;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .gallery-list {
+            min-height: 0;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-content: start;
+            gap: 12px;
+            padding: 2px 3px 20px 0;
+        }
+
+        .gallery-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid rgba(218, 255, 244, 0.2);
+            border-radius: 16px;
+            background: rgba(236, 255, 247, 0.07);
+        }
+
+        .gallery-photo-button {
+            width: 100%;
+            padding: 0;
+            border: 0;
+            color: inherit;
+            text-align: left;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .gallery-photo {
+            position: relative;
+            height: 116px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(ellipse at 70% 22%, rgba(255, 223, 154, 0.6), transparent 34%),
+                linear-gradient(145deg, #5e9d79, #12616c 60%, #092e43);
+        }
+
+        .gallery-photo[data-tone="coral"] { background: linear-gradient(145deg, #f7af9f, #a44363 55%, #1d5a5a); }
+        .gallery-photo[data-tone="leaf"] { background: linear-gradient(145deg, #a3c77a, #286447 55%, #0c4851); }
+        .gallery-photo[data-tone="water"] { background: linear-gradient(145deg, #95d7ca, #197b84 58%, #123e59); }
+        .gallery-photo[data-tone="earth"] { background: linear-gradient(145deg, #d0ad7b, #5d7150 55%, #153e48); }
+
+        .gallery-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.25s ease, transform 0.35s ease;
+        }
+
+        .gallery-photo.is-loaded img { opacity: 1; }
+        .gallery-photo-button:hover img { transform: scale(1.05); }
+
+        .photo-fallback {
+            font-size: 38px;
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.25));
+        }
+
+        .gallery-photo.is-loaded .photo-fallback { opacity: 0.25; }
+
+        .gallery-caption {
+            display: block;
+            padding: 9px 9px 4px;
+            font-weight: 700;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .gallery-credit {
+            display: block;
+            min-height: 22px;
+            padding: 0 9px 8px;
+            overflow: hidden;
+            color: rgba(228, 255, 244, 0.68);
+            font-size: 10px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .gallery-credit a {
+            color: #c9f8e6;
+            text-decoration: underline;
+        }
+
+        #quiz-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(2, 20, 28, 0.58);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        #quiz-modal.is-open { display: flex; }
+
+        .quiz-dialog {
+            width: min(600px, 100%);
+            max-height: min(86vh, 760px);
+            overflow-y: auto;
+            padding: 22px;
+            border: 1px solid rgba(221, 239, 255, 0.36);
+            border-radius: 24px;
+            color: #f5fffb;
+            background: linear-gradient(145deg, rgba(24, 66, 75, 0.9), rgba(22, 38, 58, 0.9));
+            box-shadow: 0 24px 70px rgba(0, 10, 20, 0.42), inset 0 1px rgba(255, 255, 255, 0.15);
+        }
+
+        .quiz-topline {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .quiz-progress {
+            margin: 6px 0 0;
+            color: rgba(222, 250, 239, 0.72);
+            font-size: 13px;
+        }
+
+        #quiz-question {
+            margin: 20px 0 14px;
+            font-size: 19px;
+            line-height: 1.5;
+        }
+
+        #quiz-options {
+            display: grid;
+            gap: 9px;
+        }
+
+        .quiz-option, .quiz-action {
+            padding: 12px 14px;
+            border: 1px solid rgba(222, 248, 239, 0.28);
+            border-radius: 14px;
+            color: white;
+            text-align: left;
+            background: rgba(243, 255, 250, 0.08);
+            font: inherit;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .quiz-option:hover:not(:disabled), .quiz-action:hover {
+            background: rgba(243, 255, 250, 0.16);
+            border-color: rgba(209, 250, 231, 0.62);
+        }
+
+        .quiz-option:disabled { cursor: default; }
+        .quiz-option.correct { border-color: #9ee7ae; background: rgba(54, 153, 94, 0.32); }
+        .quiz-option.incorrect { border-color: #ffabb7; background: rgba(186, 67, 87, 0.32); }
+
+        #quiz-feedback {
+            min-height: 46px;
+            margin: 14px 0 0;
+            line-height: 1.5;
+            color: #e2fff0;
+        }
+
+        .quiz-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quiz-action {
+            border-color: rgba(189, 221, 255, 0.45);
+            background: rgba(107, 151, 196, 0.2);
+            text-align: center;
+        }
+
+        #quiz-next[hidden], #quiz-question-stage[hidden], #quiz-result[hidden] { display: none; }
+        #quiz-result {
+            padding: 28px 8px 10px;
+            text-align: center;
+        }
+
+        #quiz-score {
+            margin: 18px 0 8px;
+            font-size: 32px;
+            color: #ffe49a;
+        }
+
+        #quiz-result-message {
+            margin: 0 0 20px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 640px) {
+            #ambient-toggle { top: 105px; right: 14px; padding: 9px 11px; }
+            #gallery-tab { right: 0; padding: 12px 8px; font-size: 13px; }
+            #ui-container { width: calc(100% - 32px); bottom: 18px; }
+            .futuristic-btn { padding: 11px 8px; font-size: 14px; }
+            .btn-grid { gap: 8px; }
+            .quiz-dialog { padding: 18px; }
+            #quiz-question { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="creek-atmosphere" aria-hidden="true"></div>
+    <div id="hud-frame"></div>
+
+    <div id="top-header">
+        <h1>नवी मुंबई फ्लेमिंगो मित्र</h1>
+        <p>सीवूड्स • ठाणे खाडी • कांदळवनाचे जिवंत घर</p>
+    </div>
+
+    <div id="ui-container">
+        <div id="speech-bubble">नमस्कार मित्रांनो! मी नवी मुंबईचा फ्लेमिंगो! माझ्यावर टच करा किंवा प्रश्न विचारा.</div>
+        
+        <div class="btn-grid">
+            <button id="mic-btn" class="futuristic-btn btn-mic" onclick="startVoiceQuestion()">
+                🎙️ मला प्रश्न विचारा
+            </button>
+            <button class="futuristic-btn btn-info" onclick="tellFact()">
+                🐾 माझ्याबद्दल जाणून घ्या
+            </button>
+            <button class="futuristic-btn btn-eco" onclick="setEcosystem('clean')">
+                🌿 पर्यावरण वाचवा
+            </button>
+            <button class="futuristic-btn btn-clean" onclick="setEcosystem('keep-clean')">
+                ♻️ स्वच्छ खाडी ठेवा
+            </button>
+            <button class="futuristic-btn btn-quiz" onclick="openNatureQuiz()">
+                🎯 निसर्ग प्रश्नमंजुषा (Quiz)
+            </button>
+        </div>
+    </div>
+
+    <button id="ambient-toggle" type="button" aria-pressed="false" onclick="toggleNatureSound()">
+        🔊 निसर्ग नाद
+    </button>
+    <button id="gallery-tab" type="button" aria-expanded="false" aria-controls="gallery-panel" onclick="toggleGallery()">
+        📸 खाडीतील सवंगडी
+    </button>
+    <div id="gallery-backdrop" aria-hidden="true" onclick="closeGallery()"></div>
+    <aside id="gallery-panel" aria-hidden="true" aria-labelledby="gallery-title">
+        <div class="panel-heading">
+            <div>
+                <h2 id="gallery-title">📸 खाडीतील सवंगडी</h2>
+                <p>प्रत्येक जीव खाडीच्या गोष्टीत महत्त्वाचा आहे.</p>
+            </div>
+            <button class="icon-close" type="button" aria-label="गॅलरी बंद करा" onclick="closeGallery()">×</button>
+        </div>
+        <div id="gallery-list" class="gallery-list">
+            <article class="gallery-card" data-search="greater flamingo Navi Mumbai Thane Creek" data-story="अरे वा, फ्लेमिंगो मित्रा! आम्ही उथळ पाण्यातले छोटे कोळंबी आणि शेवाळ खातो. आमचं घर स्वच्छ ठेवलंस तर आम्ही दर हिवाळ्यात इथे आनंदाने येऊ.">
+                <button class="gallery-photo-button" type="button">
+                    <span class="gallery-photo" data-tone="coral"><span class="photo-fallback" aria-hidden="true">🦩</span><img alt="सीवूड्सच्या खाडीतला गुलाबी फ्लेमिंगो" loading="lazy"></span>
+                    <span class="gallery-caption">गुलाबी फ्लेमिंगो</span>
+                </button>
+                <small class="gallery-credit"><a target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small>
+            </article>
+            <article class="gallery-card" data-search="mangrove crab India" data-story="खेकडे चिखलात छोटी बिळं करून माती मोकळी करतात. त्यामुळे हवा आणि पाणी मुळांपर्यंत पोहोचतं. खेकड्यांचं घर उद्ध्वस्त न करता त्यांना दूरून पाहूया.">
+                <button class="gallery-photo-button" type="button">
+                    <span class="gallery-photo" data-tone="leaf"><span class="photo-fallback" aria-hidden="true">🦀</span><img alt="कांदळवनातील खेकडा" loading="lazy"></span>
+                    <span class="gallery-caption">कांदळवनातील खेकडे</span>
+                </button>
+                <small class="gallery-credit"><a target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small>
+            </article>
+            <article class="gallery-card" data-search="mudskipper fish mangrove" data-story="मासे खाडीच्या अन्नसाखळीचा भाग आहेत; काही लहान मासे चिखलाच्या काठाशीही दिसतात. पाणी स्वच्छ ठेवलं तर त्यांना आणि त्यांच्यावर जगणाऱ्या पक्ष्यांना मदत होते.">
+                <button class="gallery-photo-button" type="button">
+                    <span class="gallery-photo" data-tone="water"><span class="photo-fallback" aria-hidden="true">🐟</span><img alt="खाडीतील मासा आणि चिखलावरचा मडस्किपर" loading="lazy"></span>
+                    <span class="gallery-caption">खाडीतील मासे व मडस्किपर</span>
+                </button>
+                <small class="gallery-credit"><a target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small>
+            </article>
+            <article class="gallery-card" data-search="water snake India wetland" data-story="पाणसाप अन्नसाखळीचा समतोल राखायला मदत करतात. ते घाबरले तर स्वतःचा बचाव करतात, म्हणून त्यांना कधीही हात लावू नये—मोठ्यांना सांगून सुरक्षित अंतर ठेवूया.">
+                <button class="gallery-photo-button" type="button">
+                    <span class="gallery-photo" data-tone="earth"><span class="photo-fallback" aria-hidden="true">🐍</span><img alt="पाणथळ जागेतील पाणसाप" loading="lazy"></span>
+                    <span class="gallery-caption">पाणसाप व जलचर</span>
+                </button>
+                <small class="gallery-credit"><a target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small>
+            </article>
+            <article class="gallery-card" data-search="mangrove roots India" data-story="कांदळवनाची मुळे माती घट्ट धरतात, लाटांचा जोर कमी करतात आणि अनेक छोट्या जीवांना आसरा देतात. प्लास्टिकमुळे मुळे गुदमरू नयेत म्हणून कचरा नेहमी योग्य डब्यात टाकूया.">
+                <button class="gallery-photo-button" type="button">
+                    <span class="gallery-photo" data-tone="leaf"><span class="photo-fallback" aria-hidden="true">🌱</span><img alt="खाडीत पसरलेली कांदळवनाची मुळे" loading="lazy"></span>
+                    <span class="gallery-caption">कांदळवनाची मुळे</span>
+                </button>
+                <small class="gallery-credit"><a target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></small>
+            </article>
+        </div>
+    </aside>
+
+    <div id="quiz-modal" aria-hidden="true">
+        <section class="quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+            <div class="quiz-topline">
+                <div>
+                    <h2 id="quiz-title">🎯 निसर्ग प्रश्नमंजुषा</h2>
+                    <p id="quiz-progress" class="quiz-progress"></p>
+                </div>
+                <button class="quiz-close" type="button" aria-label="प्रश्नमंजुषा बंद करा" onclick="closeNatureQuiz()">×</button>
+            </div>
+            <div id="quiz-question-stage">
+                <h3 id="quiz-question"></h3>
+                <div id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+                <p id="quiz-feedback" aria-live="polite"></p>
+                <div class="quiz-footer">
+                    <span id="quiz-score-live" aria-live="polite"></span>
+                    <button id="quiz-next" class="quiz-action" type="button" hidden>पुढचा प्रश्न</button>
+                </div>
+            </div>
+            <div id="quiz-result" hidden>
+                <div aria-hidden="true" style="font-size:42px">🌿🦩🌊</div>
+                <p id="quiz-score"></p>
+                <p id="quiz-result-message"></p>
+                <div class="quiz-footer">
+                    <button class="quiz-action" type="button" onclick="restartNatureQuiz()">पुन्हा खेळूया</button>
+                    <button class="quiz-action" type="button" onclick="closeNatureQuiz()">झाले!</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+        // १. सीन आणि कॅमेरा
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 1.35, 4.4);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = false;
+        renderer.domElement.style.position = 'fixed';
+        renderer.domElement.style.inset = '0';
+        renderer.domElement.style.zIndex = '1';
+        document.body.appendChild(renderer.domElement);
+
+        // २. प्रकाश आणि हाय-टेक ग्लो रिंग (Holo Base)
+        const hemisphereLight = new THREE.HemisphereLight(0xc9f2ee, 0x164849, 1.9);
+        scene.add(hemisphereLight);
+
+        const ambientLight = new THREE.AmbientLight(0xffe6c6, 1.25);
+        scene.add(ambientLight);
+        
+        const frontLight = new THREE.DirectionalLight(0xffe4ae, 3.2);
+        frontLight.position.copy(camera.position);
+        scene.add(frontLight);
+
+        const topLight = new THREE.DirectionalLight(0xb9eee5, 1.8);
+        topLight.position.set(-4, 8, 2);
+        scene.add(topLight);
+
+        const creekFillLight = new THREE.PointLight(0x43d2c5, 1.1, 12);
+        creekFillLight.position.set(-2.5, 1.8, 2.5);
+        scene.add(creekFillLight);
+
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        const environmentTarget = pmremGenerator.fromScene(new RoomEnvironment());
+        scene.environment = environmentTarget.texture;
+        pmremGenerator.dispose();
+
+        const waterLevel = 0;
+
+        // फ्लेमिंगोच्या पायाखाली होलोग्राफिक रिंग
+        const ringGeo = new THREE.RingGeometry(0.8, 0.95, 64);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.6 });
+        const holoRing = new THREE.Mesh(ringGeo, ringMat);
+        holoRing.rotation.x = -Math.PI / 2;
+        holoRing.position.y = waterLevel + 0.012;
+        scene.add(holoRing);
+
+        const creekFloor = new THREE.Mesh(
+            new THREE.PlaneGeometry(200, 200),
+            new THREE.MeshPhysicalMaterial({
+                color: 0x0b6874,
+                transparent: true,
+                opacity: 0.48,
+                roughness: 0.24,
+                metalness: 0.16,
+                clearcoat: 0.72,
+                clearcoatRoughness: 0.2,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            })
+        );
+        creekFloor.rotation.x = -Math.PI / 2;
+        creekFloor.position.y = waterLevel;
+        scene.add(creekFloor);
+
+        const rippleMeshes = [];
+        for (let i = 0; i < 4; i++) {
+            const ripple = new THREE.Mesh(
+                new THREE.RingGeometry(0.82, 0.85, 72),
+                new THREE.MeshBasicMaterial({
+                    color: i % 2 === 0 ? 0x61fff0 : 0x8be9d0,
+                    transparent: true,
+                    opacity: 0.22,
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                })
+            );
+            ripple.rotation.x = -Math.PI / 2;
+            ripple.position.y = waterLevel + 0.02 - i * 0.002;
+            ripple.scale.setScalar(0.55 + i * 0.3);
+            scene.add(ripple);
+            rippleMeshes.push({ mesh: ripple, phase: i * Math.PI * 0.5 });
+        }
+
+        const mangroves = new THREE.Group();
+        const barkMaterial = new THREE.MeshStandardMaterial({ color: 0x604a37, roughness: 0.92 });
+        const rootMaterial = new THREE.MeshStandardMaterial({ color: 0x806344, roughness: 0.88 });
+        const leafMaterials = [
+            new THREE.MeshStandardMaterial({ color: 0x174f3b, roughness: 0.84 }),
+            new THREE.MeshStandardMaterial({ color: 0x26724b, roughness: 0.82 }),
+            new THREE.MeshStandardMaterial({ color: 0x438852, roughness: 0.8 }),
+            new THREE.MeshStandardMaterial({ color: 0x82a85c, roughness: 0.82 })
+        ];
+        const leafGeometry = new THREE.SphereGeometry(1, 16, 12);
+
+        function addMangroveLimb(parent, points, radius, material) {
+            const curve = new THREE.CatmullRomCurve3(points.map(function(point) {
+                return new THREE.Vector3(point[0], point[1], point[2]);
+            }));
+            const limb = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, radius, 8, false), material);
+            parent.add(limb);
+        }
+
+        function addMangrove(side) {
+            const tree = new THREE.Group();
+            tree.position.set(side * 3.3, waterLevel, -1.8);
+            tree.scale.set(side < 0 ? 0.88 : -0.88, 0.82, 0.88);
+            tree.rotation.set(0, 0, 0);
+
+            addMangroveLimb(tree, [[0, 0, 0], [0.05, 0.85, 0], [-0.08, 1.75, 0.02], [0.12, 2.55, 0], [0.04, 3.5, -0.04]], 0.13, barkMaterial);
+            [
+                [[0, 0.85, 0], [0.18, 0.62, 0.08], [0.7, 0.25, 0.18], [1.45, 0, 0.2]],
+                [[0, 0.82, 0], [-0.18, 0.58, 0.05], [-0.7, 0.24, 0.28], [-1.35, 0, 0.42]],
+                [[0, 0.82, 0], [0.08, 0.52, -0.2], [0.35, 0.2, -0.62], [0.48, 0, -1.05]],
+                [[0, 0.8, 0], [-0.08, 0.5, -0.14], [-0.45, 0.2, -0.55], [-0.65, 0, -0.92]]
+            ].forEach(function(points, index) {
+                addMangroveLimb(tree, points, index === 0 ? 0.075 : 0.06, rootMaterial);
+            });
+
+            addMangroveLimb(tree, [[0, 2.1, 0], [0.18, 2.55, 0], [0.72, 2.95, 0.02], [1.22, 3.04, 0.04]], 0.075, barkMaterial);
+            addMangroveLimb(tree, [[0, 2.45, 0], [-0.2, 2.82, 0.04], [-0.78, 3.25, 0.06], [-1.25, 3.3, 0.08]], 0.065, barkMaterial);
+            addMangroveLimb(tree, [[0.02, 2.72, 0], [0.2, 3.12, -0.08], [0.58, 3.48, -0.1]], 0.055, rootMaterial);
+
+            const canopy = [
+                [0.05, 3.02, 0, 0.72, 0.48, 0.56, 1],
+                [0.68, 3.27, 0.02, 0.72, 0.5, 0.56, 2],
+                [1.18, 2.98, 0.08, 0.58, 0.42, 0.5, 1],
+                [-0.58, 3.25, 0.08, 0.7, 0.48, 0.56, 0],
+                [-1.05, 2.95, 0.12, 0.58, 0.42, 0.5, 1],
+                [0.18, 3.62, -0.08, 0.63, 0.42, 0.52, 2],
+                [-0.48, 3.66, -0.05, 0.62, 0.42, 0.52, 3],
+                [0.88, 3.55, -0.04, 0.54, 0.38, 0.48, 3]
+            ];
+            canopy.forEach(function(cluster) {
+                const leaves = new THREE.Mesh(leafGeometry, leafMaterials[cluster[6]]);
+                leaves.position.set(cluster[0], cluster[1], cluster[2]);
+                leaves.scale.set(cluster[3], cluster[4], cluster[5]);
+                tree.add(leaves);
+            });
+            mangroves.add(tree);
+        }
+
+        addMangrove(-1);
+        addMangrove(1);
+        scene.add(mangroves);
+
+        const particleCount = 64;
+        const particlePositions = new Float32Array(particleCount * 3);
+        const particleColors = new Float32Array(particleCount * 3);
+        const particleMotion = [];
+        const particleGeometry = new THREE.BufferGeometry();
+        for (let i = 0; i < particleCount; i++) {
+            const x = (Math.random() - 0.5) * 8;
+            const y = 0.25 + Math.random() * 2.8;
+            const z = -1.5 + Math.random() * 3;
+            particlePositions.set([x, y, z], i * 3);
+            const color = i % 3 === 0 ? new THREE.Color(0xffe6a0) : new THREE.Color(0x74ffe0);
+            particleColors.set([color.r, color.g, color.b], i * 3);
+            particleMotion.push({ x: x, y: y, z: z, phase: Math.random() * Math.PI * 2 });
+        }
+        particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        particleGeometry.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+        const fireflies = new THREE.Points(
+            particleGeometry,
+            new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.055,
+                transparent: true,
+                opacity: 0.68,
+                vertexColors: true,
+                depthWrite: false,
+                sizeAttenuation: true
+            })
+        );
+        scene.add(fireflies);
+
+        // ३. ऑर्बिट कंट्रोल्स
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.target.set(0, 1.25, 0);
+
+        // ४. ३डी फ्लेमिंगो लोड करणे
+        let flamingoModel, mixer;
+        let modelBaseScale = 1;
+        let isSpeaking = false;
+        let speakingBlend = 0;
+        let cheerUntil = 0;
+        let cheerBlend = 0;
+        let speechToken = 0;
+        const animatedWings = [];
+        const animatedHeads = [];
+        const speechBubble = document.getElementById('speech-bubble');
+        const creekAtmosphere = document.getElementById('creek-atmosphere');
+
+        function registerAnimatedPart(parts, object, axis, amplitude) {
+            parts.push({
+                object: object,
+                axis: axis,
+                baseRotation: object.rotation[axis],
+                amplitude: amplitude,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function getLoaderErrorMessage(error, url) {
+            if (error && typeof error.message === 'string' && error.message) {
+                return error.message;
+            }
+            if (error && error.target && typeof error.target.status === 'number') {
+                const status = error.target.status;
+                const statusText = error.target.statusText ? ' ' + error.target.statusText : '';
+                return 'Request failed for ' + url + ': HTTP ' + status + statusText;
+            }
+            return 'Request failed for ' + url + ': ' + String(error);
+        }
+
+        function showModelLoadError(failures) {
+            const details = failures.map(function(failure) {
+                return failure.url + ': ' + failure.message;
+            }).join(' | ');
+            failures.forEach(function(failure) {
+                console.error('GLTFLoader error for ' + failure.url + ': ' + failure.message, failure.error);
+            });
+            speechBubble.style.fontSize = '14px';
+            speechBubble.style.overflowWrap = 'anywhere';
+            speechBubble.innerText = '३डी मॉडेल लोड झाले नाही. ' + details;
+        }
+
+        const loader = new GLTFLoader();
+        const dracoLoader = new DRACOLoader();
+        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+        dracoLoader.preload();
+        loader.setDRACOLoader(dracoLoader);
+
+        const modelUrl = './flamingo.glb';
+        function loadFlamingo() {
+            function showLoadError(error) {
+                const message = getLoaderErrorMessage(error, modelUrl);
+                showModelLoadError([{ url: modelUrl, message: message, error: error }]);
+            }
+
+            loader.load(modelUrl, function(gltf) {
+                try {
+                    const flamingoPivot = new THREE.Group();
+                    gltf.scene.rotation.set(0, 0, 0);
+                    flamingoPivot.rotation.set(0, 0, 0);
+                    gltf.scene.traverse(function(node) {
+                        if (!node.isMesh || !node.material) return;
+                        const materials = Array.isArray(node.material) ? node.material : [node.material];
+                        const vertexColorMaterials = materials.map(function(material) {
+                            const enhancedMaterial = material.clone();
+                            enhancedMaterial.vertexColors = true;
+                            enhancedMaterial.roughness = 0.6;
+                            enhancedMaterial.metalness = 0;
+                            enhancedMaterial.needsUpdate = true;
+                            return enhancedMaterial;
+                        });
+                        node.material = Array.isArray(node.material)
+                            ? vertexColorMaterials
+                            : vertexColorMaterials[0];
+                    });
+                    flamingoPivot.add(gltf.scene);
+                    flamingoPivot.position.set(0, 0, 0);
+                    flamingoPivot.scale.setScalar(1.05);
+                    modelBaseScale = 1.05;
+                    const hasBuiltInAnimations = gltf.animations && gltf.animations.length > 0;
+                    controls.target.set(0, 1.25, 0);
+                    controls.update();
+
+                    animatedWings.length = 0;
+                    animatedHeads.length = 0;
+                    gltf.scene.traverse(function(node) {
+                        const nodeName = (node.name || '').toLowerCase();
+                        if (!hasBuiltInAnimations && /wing|feather/.test(nodeName)) {
+                            registerAnimatedPart(animatedWings, node, 'z', 0.02);
+                        }
+                        if (!hasBuiltInAnimations && /head/.test(nodeName)) {
+                            registerAnimatedPart(animatedHeads, node, 'z', 0.025);
+                        }
+                    });
+
+                    let modelMixer = null;
+                    if (hasBuiltInAnimations) {
+                        modelMixer = new THREE.AnimationMixer(gltf.scene);
+                        const idleAnimation = gltf.animations.find(function(clip) {
+                            return clip.name === 'Idle_WingFlap';
+                        });
+                        if (idleAnimation) {
+                            modelMixer.clipAction(idleAnimation).play();
+                        } else {
+                            console.warn('GLTF has no Idle_WingFlap clip; playing available animations.');
+                            gltf.animations.forEach(function(clip) {
+                                modelMixer.clipAction(clip).play();
+                            });
+                        }
+                    }
+
+                    if (flamingoModel) {
+                        scene.remove(flamingoModel);
+                    }
+                    if (mixer) mixer.stopAllAction();
+                    flamingoModel = flamingoPivot;
+                    mixer = modelMixer;
+                    scene.add(flamingoModel);
+                } catch (error) {
+                    showLoadError(error);
+                }
+            }, undefined, showLoadError);
+        }
+        loadFlamingo();
+
+        // ५. टच इंटरअॅक्शन (Raycasting)
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        window.addEventListener('pointerdown', (event) => {
+            if (event.target instanceof Element
+                && event.target.closest('#ui-container, #quiz-modal, #gallery-panel, #gallery-backdrop, #gallery-tab, #ambient-toggle')) return;
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+
+            if (flamingoModel) {
+                const intersects = raycaster.intersectObjects(flamingoModel.children, true);
+                if (intersects.length > 0) {
+                    speakAndShow('अरे वा, मित्रा! माझ्या पंखांवर बसून आपण ठाणे खाडीची सफर करूया. दूरच्या कच्छ आणि सायबेरियाहून माझे मित्र हजारो किलोमीटर उडत इथे येतात!');
+                }
+            }
+        });
+
+        function speakAndShow(message) {
+            speechBubble.innerText = message;
+            const currentSpeechToken = ++speechToken;
+
+            if (!('speechSynthesis' in window)) {
+                isSpeaking = false;
+                console.warn('Speech synthesis is not supported by this browser.');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+            const utterance = new window.SpeechSynthesisUtterance(message);
+            utterance.lang = 'mr-IN';
+            utterance.rate = 0.88;
+            utterance.pitch = 1.08;
+            utterance.volume = 1;
+            utterance.onstart = function() {
+                if (currentSpeechToken === speechToken) isSpeaking = true;
+            };
+            utterance.onend = function() {
+                if (currentSpeechToken === speechToken) isSpeaking = false;
+            };
+            utterance.onerror = function(event) {
+                if (currentSpeechToken === speechToken) isSpeaking = false;
+                console.warn('Marathi speech synthesis failed:', event.error);
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ६. रँडम रंजक माहिती (माझ्याबद्दल जाणून घ्या)
+        const facts = [
+            'तुला एक गुपित सांगू का? ठाणे खाडी आणि कांदळवनं नवी मुंबईची हिरवी फुफ्फुसं आहेत. त्यांची मुळे पावसाळ्यात पाण्याचा जोर कमी करायला मदत करतात, आणि खाडीच्या शांत पाण्यात छोट्या माशांची पिल्लं सुरक्षित वाढतात. किती उदार घर आहे ना हे!',
+            'चला, सीवूड्सच्या चिखलमय किनाऱ्याची सफर करूया! टी. एस. चाणक्य आणि ठाणे खाडीच्या उथळ पाण्यात छोटे कोळंबी आणि गुलाबी रंगद्रव्याचं शेवाळ मिळतं. हजारो किलोमीटरचा प्रवास करून आम्ही इथे हिवाळ्यात विश्रांती आणि जेवणासाठी येतो.',
+            'मित्रा, खाडी फक्त सेल्फीचा सुंदर देखावा नाही—ती खेकडे, मासे, पाणसाप आणि पक्ष्यांचं जिवंत घर आहे. रस्ते स्वच्छ ठेवताना कचरा खाडीत टाकला, तर या निरपराध जीवांचं घरच उद्ध्वस्त होतं. कचरा योग्य डब्यात टाकूया आणि खाडीला दुखावू नकोया.',
+            'निसर्गाची मैत्रीची साखळी पाहिलीस? खेकडे चिखल मोकळा करून मुळांपर्यंत हवा पोहोचवतात; मासे पाण्यातल्या अन्नसाखळीचा भाग असतात; साप उंदरांसारख्या जीवांची संख्या संतुलित ठेवतात; आणि कांदळवन सगळ्यांना आसरा देतं. प्रत्येक जीव महत्त्वाचा—कोणालाही त्रास नको!',
+            'अरे वा, तू होऊ शकतोस खरा फ्लेमिंगो रक्षक! प्लास्टिक कमी वापर, कचरा वेगळा गोळा कर, पक्ष्यांच्या घरट्यांपासून शांत अंतर ठेव आणि खाडी अस्वच्छ दिसली तर मोठ्यांना सांग. तुझी छोटी कृती अनेक जीवांचं घर वाचवू शकते!'
+        ];
+        let factIndex = 0;
+        window.tellFact = function() {
+            speakAndShow(facts[factIndex]);
+            factIndex = (factIndex + 1) % facts.length;
+        };
+
+        // ७. पर्यावरण आणि स्वच्छ खाडी सिम्युलेशन
+        window.setEcosystem = function(mode) {
+            if (mode === 'clean' || mode === 'keep-clean') {
+                document.body.style.background = "radial-gradient(circle at center, #0a3d2e 0%, #031712 100%)";
+                creekAtmosphere.style.filter = 'saturate(1.12) brightness(1.06)';
+                ringMat.color.setHex(0x38b000);
+                const message = mode === 'keep-clean'
+                    ? 'धन्यवाद, माझ्या छोट्या रक्षका! रस्त्याचा कचरा खाडीत टाकला, तर खेकडे, मासे, पाणसाप आणि पक्ष्यांचं घर हरवतं. कचरा योग्य डब्यात टाकूया—खाडी सेल्फीपेक्षा कितीतरी मौल्यवान जिवंत घर आहे!'
+                    : 'अरे वा! कांदळवनाची मुळे किनाऱ्याची माती धरून ठेवतात आणि जोरदार पावसात पाण्याचा तडाखा कमी करायला मदत करतात. त्यांच्या सावलीत छोट्या माशांची पिल्लं वाढतात. चला, या हिरव्या रक्षकांचं घर जपूया!';
+                speakAndShow(message);
+            } else {
+                document.body.style.background = "radial-gradient(circle at center, #302a24 0%, #17110e 100%)";
+                creekAtmosphere.style.filter = 'saturate(0.55) sepia(0.25) brightness(0.82)';
+                ringMat.color.setHex(0xff4d6d);
+                speakAndShow('अरेरे! कचरा खाडीत गेला की तो खेकडे, मासे आणि पक्ष्यांच्या घरात पोहोचतो. आपण रस्ते स्वच्छ ठेवताना कचरा पाण्यात ढकलू नये—योग्य डबाच वापरूया आणि खाडीला सुरक्षित ठेवूया!');
+            }
+        };
+
+        window.startVoiceQuestion = function() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                speakAndShow('या ब्राउझरमध्ये आवाजातून प्रश्न ऐकण्याची सुविधा उपलब्ध नाही. कृपया दुसऱ्या ब्राउझरमध्ये प्रयत्न करा.');
+                return;
+            }
+
+            speakAndShow('मी माझे कान टवकारले आहेत! आता तुझा प्रश्न विचार, मित्रा…');
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'mr-IN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+            const micButton = document.getElementById('mic-btn');
+
+            recognition.onstart = function() {
+                micButton.classList.add('listening');
+            };
+            recognition.onresult = function(event) {
+                const question = event.results[0][0].transcript;
+                const normalizedQuestion = question.toLowerCase();
+                let answer;
+
+                if (/कचरा|प्लास्टिक|सेल्फी|फेक|प्रदूषण|स्वच्छ|रक्षक|garbage|trash|litter/.test(normalizedQuestion)) {
+                    answer = 'मित्रा, खाडी फक्त सेल्फीचा देखावा नाही—ती खेकडे, मासे, पाणसाप आणि पक्ष्यांचं घर आहे. कचरा खाडीत टाकला तर त्यांचं घर उद्ध्वस्त होतं. कचरा योग्य डब्यात टाकूया आणि इतरांनाही प्रेमाने सांगूया!';
+                } else if (/खेकडा|खेकडे|साप|मासा|मासे|निसर्गचक्र|अन्नसाखळी|crab|snake|fish|ecosystem|food chain/.test(normalizedQuestion)) {
+                    answer = 'निसर्गाची मैत्रीची साखळी ऐक! खेकडे चिखल मोकळा करतात, मासे अन्नसाखळीचा भाग आहेत, साप जीवांची संख्या संतुलित ठेवतात आणि कांदळवन सगळ्यांना आसरा देतं. प्रत्येक जीवाला सुरक्षित घर हवं!';
+                } else if (/सीवूड|सीवुड|चाणक्य|नवी मुंबई|इथे का|का ये|फ्लेमिंगो कुठे|seawoods|chanakya|navi mumbai/.test(normalizedQuestion)) {
+                    answer = 'सीवूड्स, टी. एस. चाणक्य आणि ठाणे खाडीच्या उथळ चिखलात छोटे कोळंबी आणि गुलाबी रंगद्रव्याचं शेवाळ मिळतं. हजारो किलोमीटर उडून आल्यानंतर हे सुरक्षित, भरपूर अन्नाचं हिवाळी घर आम्हाला खूप आवडतं!';
+                } else if (/खाडी काय देते|काय देते.*खाडी|पूर|पावसाळा|मुसळधार|हिरवी फुफ्फुसं|लहान मासे|माशांची पिल्लं|creek|flood|monsoon|nursery/.test(normalizedQuestion)) {
+                    answer = 'ठाणे खाडी आणि कांदळवनं नवी मुंबईची हिरवी फुफ्फुसं आहेत. मुळं किनाऱ्याची माती धरून ठेवतात, पावसाळ्यात पाण्याचा जोर कमी करायला मदत करतात आणि शांत पाण्यात माशांची पिल्लं वाढतात. खाडी आपल्याला किती काही देते!';
+                } else if (/गुलाबी|रंग|कोळंबी|शेवाळ|pink/.test(normalizedQuestion)) {
+                    answer = 'तुला एक गुपित सांगू का? चिमुकल्या गुलाबी कोळंब्या आणि शेवाळातले रंगद्रव्य खाल्ल्यामुळे आमचे पंख गुलाबी होतात. निसर्गाची ही किती गोड रंगपेटी आहे ना!';
+                } else if (/उड|प्रवास|कच्छ|सायबेरिया|हजारो|कुठून/.test(normalizedQuestion)) {
+                    answer = 'चला तर मग, माझ्या पंखांवर बसून सफर करूया! आमचे काही थवे कच्छ आणि सायबेरियासारख्या दूरच्या प्रदेशांतून हजारो किलोमीटर उडत ठाणे खाडीत येतात.';
+                } else if (/कांदळ|मॅंग्रोव्ह|मँग्रोव्ह|mangrove|झाड/.test(normalizedQuestion)) {
+                    answer = 'कांदळवन म्हणजे हिरवे सुपरहिरो! त्यांची मुळे किनाऱ्याला धरून ठेवतात, लाटांचा जोर कमी करतात आणि पक्ष्यांना सुरक्षित घर देतात.';
+                } else if (/प्लास्टिक|कचरा|स्वच्छ|रक्षक/.test(normalizedQuestion)) {
+                    answer = 'अरे वा, फ्लेमिंगो रक्षका! प्लास्टिक कचरापेटीत टाक, खाडीत कचरा दिसला तर मोठ्यांची मदत घे आणि मित्रांनाही स्वच्छतेची आठवण करून दे.';
+                } else {
+                    answer = 'छान प्रश्न, मित्रा! ठाणे खाडी आणि कांदळवन हे आमचे खास घर आहे. आपण पाणी स्वच्छ ठेवले आणि प्लास्टिक कमी केले, तर आम्ही इथे आनंदाने राहू शकतो.';
+                }
+
+                speakAndShow(answer);
+            };
+            recognition.onerror = function(event) {
+                console.error('Speech recognition failed:', event.error);
+                speakAndShow('मला तुमचा आवाज ऐकू आला नाही. कृपया मायक्रोफोनची परवानगी तपासून पुन्हा प्रयत्न करा.');
+            };
+            recognition.onend = function() {
+                micButton.classList.remove('listening');
+            };
+
+            try {
+                recognition.start();
+            } catch (error) {
+                console.error('Unable to start speech recognition:', error);
+                micButton.classList.remove('listening');
+                speakAndShow('आवाज ओळख सुरू करता आली नाही. कृपया पुन्हा प्रयत्न करा.');
+            }
+        };
+
+        const quizQuestions = [
+            {
+                question: 'फ्लेमिंगो सीवूड्स आणि ठाणे खाडीला हिवाळ्यात का येतात?',
+                options: [
+                    'इथल्या उथळ चिखलात छोटे कोळंबी आणि गुलाबी शेवाळ मिळते',
+                    'इथे मोठे डोंगर आहेत',
+                    'इथे प्लास्टिकचा खूप कचरा आहे'
+                ],
+                correct: 0,
+                explanation: 'बरोबर! उथळ पाण्यात भरपूर अन्न आणि शांत विसावा मिळतो.'
+            },
+            {
+                question: 'खाडीच्या काठी आपण कोणती गोष्ट कधीच करू नये?',
+                options: [
+                    'पक्ष्यांना शांतपणे दूरून पाहणे',
+                    'प्लास्टिक किंवा कचरा पाण्यात टाकणे आणि पक्ष्यांना घाबरवणे',
+                    'कचरा योग्य डब्यात टाकणे'
+                ],
+                correct: 1,
+                explanation: 'हो! कचरा आणि गोंधळामुळे जीवांचं घर व अन्न धोक्यात येतं.'
+            },
+            {
+                question: 'खेकडे, साप आणि मासे निसर्गचक्रात का महत्त्वाचे आहेत?',
+                options: [
+                    'प्रत्येक जीव अन्नसाखळी आणि अधिवासाचा समतोल राखायला मदत करतो',
+                    'ते फक्त झाडांवर चढण्यासाठी आहेत',
+                    'त्यांचं खाडीशी काहीच नातं नाही'
+                ],
+                correct: 0,
+                explanation: 'छान! खेकडे माती मोकळी करतात; मासे आणि साप अन्नसाखळीचा समतोल राखतात.'
+            },
+            {
+                question: 'कांदळवनं नवी मुंबईला पावसाळ्यात कशी मदत करतात?',
+                options: [
+                    'मुळांनी माती धरून पाण्याचा जोर कमी करायला मदत करतात',
+                    'सगळं पाणी शहराबाहेर ढकलतात',
+                    'पाऊस पडूच देत नाहीत'
+                ],
+                correct: 0,
+                explanation: 'बरोबर! मुळे किनाऱ्याला धरून ठेवतात आणि लाटांचा व पाण्याचा जोर कमी करतात.'
+            },
+            {
+                question: 'खरा फ्लेमिंगो रक्षक होण्यासाठी तू काय करशील?',
+                options: [
+                    'प्लास्टिक कमी वापरेन, कचरा डब्यात टाकेन आणि पक्ष्यांना अंतर देईन',
+                    'पक्ष्यांच्या जवळ जाऊन त्यांना उडवेन',
+                    'कचरा खाडीच्या काठावर लपवेन'
+                ],
+                correct: 0,
+                explanation: 'शाब्बास! स्वच्छता आणि शांत अंतर हीच खऱ्या रक्षकाची ओळख.'
+            }
+        ];
+        const quizModal = document.getElementById('quiz-modal');
+        const quizQuestionStage = document.getElementById('quiz-question-stage');
+        const quizResult = document.getElementById('quiz-result');
+        const quizQuestionElement = document.getElementById('quiz-question');
+        const quizProgressElement = document.getElementById('quiz-progress');
+        const quizOptionsElement = document.getElementById('quiz-options');
+        const quizFeedbackElement = document.getElementById('quiz-feedback');
+        const quizScoreLiveElement = document.getElementById('quiz-score-live');
+        const quizNextButton = document.getElementById('quiz-next');
+        let quizQuestionIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            const currentQuestion = quizQuestions[quizQuestionIndex];
+            quizAnswered = false;
+            quizProgressElement.textContent = 'प्रश्न ' + (quizQuestionIndex + 1) + ' / ' + quizQuestions.length;
+            quizQuestionElement.textContent = currentQuestion.question;
+            quizFeedbackElement.textContent = '';
+            quizScoreLiveElement.textContent = 'गुण: ' + quizScore;
+            quizNextButton.hidden = true;
+            quizOptionsElement.replaceChildren();
+
+            currentQuestion.options.forEach(function(option, optionIndex) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'quiz-option';
+                button.textContent = option;
+                button.addEventListener('click', function() {
+                    if (quizAnswered) return;
+                    quizAnswered = true;
+                    const correct = optionIndex === currentQuestion.correct;
+                    if (correct) quizScore += 1;
+                    quizOptionsElement.querySelectorAll('.quiz-option').forEach(function(choice, index) {
+                        choice.disabled = true;
+                        if (index === currentQuestion.correct) choice.classList.add('correct');
+                    });
+                    if (!correct) button.classList.add('incorrect');
+                    quizFeedbackElement.textContent = (correct ? '✅ ' : '❌ ') + currentQuestion.explanation;
+                    quizScoreLiveElement.textContent = 'गुण: ' + quizScore;
+                    quizNextButton.textContent = quizQuestionIndex === quizQuestions.length - 1
+                        ? 'निकाल पाहूया'
+                        : 'पुढचा प्रश्न';
+                    quizNextButton.hidden = false;
+                });
+                quizOptionsElement.appendChild(button);
+            });
+        }
+
+        function finishNatureQuiz() {
+            quizQuestionStage.hidden = true;
+            quizResult.hidden = false;
+            document.getElementById('quiz-score').textContent = 'तुझे गुण: ' + quizScore + ' / ' + quizQuestions.length;
+            const resultMessage = quizScore === quizQuestions.length
+                ? 'अप्रतिम! तू निसर्गाचा सुपरहिरो आणि खरा फ्लेमिंगो रक्षक आहेस!'
+                : quizScore >= 3
+                    ? 'शाब्बास! तुझ्या छोट्या कृती खाडीचं मोठं घर सुरक्षित ठेवतील.'
+                    : 'छान प्रयत्न! आणखी एकदा खेळ आणि खाडीच्या सवंगड्यांबद्दल नवं शिक.';
+            document.getElementById('quiz-result-message').textContent = resultMessage;
+            cheerUntil = clock.elapsedTime + 3;
+            speakAndShow(resultMessage + ' चला, ठाणे खाडी आणि तिच्या प्रत्येक सवंगड्याचं घर जपूया!');
+        }
+
+        window.openNatureQuiz = function() {
+            quizQuestionIndex = 0;
+            quizScore = 0;
+            quizQuestionStage.hidden = false;
+            quizResult.hidden = true;
+            quizModal.classList.add('is-open');
+            quizModal.setAttribute('aria-hidden', 'false');
+            renderQuizQuestion();
+            quizModal.querySelector('.quiz-close').focus();
+        };
+
+        window.closeNatureQuiz = function() {
+            quizModal.classList.remove('is-open');
+            quizModal.setAttribute('aria-hidden', 'true');
+        };
+
+        window.restartNatureQuiz = function() {
+            quizQuestionIndex = 0;
+            quizScore = 0;
+            quizQuestionStage.hidden = false;
+            quizResult.hidden = true;
+            renderQuizQuestion();
+        };
+
+        quizNextButton.addEventListener('click', function() {
+            if (!quizAnswered) return;
+            if (quizQuestionIndex === quizQuestions.length - 1) {
+                finishNatureQuiz();
+                return;
+            }
+            quizQuestionIndex += 1;
+            renderQuizQuestion();
+        });
+
+        quizModal.addEventListener('click', function(event) {
+            if (event.target === quizModal) window.closeNatureQuiz();
+        });
+
+        const galleryPanel = document.getElementById('gallery-panel');
+        const galleryBackdrop = document.getElementById('gallery-backdrop');
+        const galleryTab = document.getElementById('gallery-tab');
+        const galleryList = document.getElementById('gallery-list');
+        let galleryImagesRequested = false;
+
+        function loadCommonsGalleryImages() {
+            if (galleryImagesRequested) return;
+            galleryImagesRequested = true;
+            galleryList.querySelectorAll('.gallery-card').forEach(function(card) {
+                const image = card.querySelector('img');
+                const photo = card.querySelector('.gallery-photo');
+                const creditLink = card.querySelector('.gallery-credit a');
+                const params = new URLSearchParams({
+                    action: 'query',
+                    generator: 'search',
+                    gsrsearch: card.dataset.search,
+                    gsrnamespace: '6',
+                    gsrlimit: '6',
+                    prop: 'imageinfo',
+                    iiprop: 'url|extmetadata',
+                    iiurlwidth: '900',
+                    format: 'json',
+                    origin: '*'
+                });
+
+                fetch('https://commons.wikimedia.org/w/api.php?' + params.toString())
+                    .then(function(response) {
+                        if (!response.ok) throw new Error('Wikimedia Commons returned HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .then(function(data) {
+                        const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+                        const page = pages.find(function(result) {
+                            return result.imageinfo && result.imageinfo[0] && (result.imageinfo[0].thumburl || result.imageinfo[0].url);
+                        });
+                        if (!page) throw new Error('No matching Commons image was found for ' + card.dataset.search);
+                        const imageInfo = page.imageinfo[0];
+                        const metadata = imageInfo.extmetadata || {};
+                        const artist = metadata.Artist && metadata.Artist.value
+                            ? metadata.Artist.value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+                            : 'Wikimedia Commons contributor';
+                        const license = metadata.LicenseShortName && metadata.LicenseShortName.value
+                            ? metadata.LicenseShortName.value
+                            : 'Commons license';
+                        creditLink.href = imageInfo.descriptionurl;
+                        creditLink.textContent = 'Photo: ' + artist + ' · ' + license;
+                        image.onload = function() {
+                            photo.classList.add('is-loaded');
+                        };
+                        image.onerror = function() {
+                            console.warn('Gallery image could not be displayed:', imageInfo.thumburl || imageInfo.url);
+                        };
+                        image.src = imageInfo.thumburl || imageInfo.url;
+                    })
+                    .catch(function(error) {
+                        console.warn('Could not load a Wikimedia Commons gallery image:', error);
+                    });
+            });
+        }
+
+        window.openGallery = function() {
+            galleryPanel.classList.add('is-open');
+            galleryBackdrop.classList.add('is-open');
+            galleryPanel.setAttribute('aria-hidden', 'false');
+            galleryBackdrop.setAttribute('aria-hidden', 'false');
+            galleryTab.setAttribute('aria-expanded', 'true');
+            loadCommonsGalleryImages();
+            galleryPanel.querySelector('.icon-close').focus();
+        };
+
+        window.closeGallery = function() {
+            galleryPanel.classList.remove('is-open');
+            galleryBackdrop.classList.remove('is-open');
+            galleryPanel.setAttribute('aria-hidden', 'true');
+            galleryBackdrop.setAttribute('aria-hidden', 'true');
+            galleryTab.setAttribute('aria-expanded', 'false');
+            galleryTab.focus();
+        };
+
+        window.toggleGallery = function() {
+            if (galleryPanel.classList.contains('is-open')) {
+                window.closeGallery();
+            } else {
+                window.openGallery();
+            }
+        };
+
+        galleryList.addEventListener('click', function(event) {
+            if (!(event.target instanceof Element) || event.target.closest('.gallery-credit')) return;
+            const card = event.target.closest('.gallery-card');
+            if (card && event.target.closest('.gallery-photo-button')) {
+                speakAndShow(card.dataset.story);
+            }
+        });
+
+        let natureAudioContext = null;
+        let natureMasterGain = null;
+        let birdChirpTimer = 0;
+        const ambientToggle = document.getElementById('ambient-toggle');
+
+        function playBirdChirp() {
+            if (!natureAudioContext || natureAudioContext.state !== 'running') return;
+            const now = natureAudioContext.currentTime;
+            const chirp = natureAudioContext.createOscillator();
+            const chirpGain = natureAudioContext.createGain();
+            const startFrequency = 1900 + Math.random() * 500;
+            chirp.type = 'sine';
+            chirp.frequency.setValueAtTime(startFrequency, now);
+            chirp.frequency.exponentialRampToValueAtTime(startFrequency * 1.32, now + 0.11);
+            chirp.frequency.exponentialRampToValueAtTime(startFrequency * 0.94, now + 0.3);
+            chirpGain.gain.setValueAtTime(0.0001, now);
+            chirpGain.gain.exponentialRampToValueAtTime(0.035, now + 0.025);
+            chirpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+            chirp.connect(chirpGain);
+            chirpGain.connect(natureMasterGain);
+            chirp.start(now);
+            chirp.stop(now + 0.34);
+        }
+
+        function scheduleBirdChirp() {
+            if (!natureAudioContext) return;
+            if (!isSpeaking) playBirdChirp();
+            birdChirpTimer = window.setTimeout(scheduleBirdChirp, 3200 + Math.random() * 2600);
+        }
+
+        function stopNatureSound() {
+            if (!natureAudioContext) return;
+            window.clearTimeout(birdChirpTimer);
+            const closingContext = natureAudioContext;
+            if (natureMasterGain) {
+                natureMasterGain.gain.setTargetAtTime(0, closingContext.currentTime, 0.12);
+            }
+            natureAudioContext = null;
+            natureMasterGain = null;
+            ambientToggle.setAttribute('aria-pressed', 'false');
+            ambientToggle.textContent = '🔊 निसर्ग नाद';
+            window.setTimeout(function() {
+                closingContext.close().catch(function(error) {
+                    console.warn('Could not close the nature audio context:', error);
+                });
+            }, 500);
+        }
+
+        window.toggleNatureSound = async function() {
+            if (natureAudioContext) {
+                stopNatureSound();
+                return;
+            }
+
+            const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextConstructor) {
+                speakAndShow('या उपकरणात निसर्गनाद वाजवण्याची सुविधा नाही; पण खाडीची गोष्ट आपण नक्की ऐकू शकतो!');
+                return;
+            }
+
+            let newContext;
+            try {
+                newContext = new AudioContextConstructor();
+                await newContext.resume();
+                const master = newContext.createGain();
+                master.gain.value = 0.28;
+                master.connect(newContext.destination);
+
+                const noiseBuffer = newContext.createBuffer(1, newContext.sampleRate * 2, newContext.sampleRate);
+                const noiseData = noiseBuffer.getChannelData(0);
+                for (let index = 0; index < noiseData.length; index++) {
+                    noiseData[index] = Math.random() * 2 - 1;
+                }
+                const waterNoise = newContext.createBufferSource();
+                waterNoise.buffer = noiseBuffer;
+                waterNoise.loop = true;
+                const waterFilter = newContext.createBiquadFilter();
+                waterFilter.type = 'lowpass';
+                waterFilter.frequency.value = 720;
+                const waterGain = newContext.createGain();
+                waterGain.gain.value = 0.1;
+                waterNoise.connect(waterFilter);
+                waterFilter.connect(waterGain);
+                waterGain.connect(master);
+
+                const swell = newContext.createOscillator();
+                const swellDepth = newContext.createGain();
+                swell.frequency.value = 0.16;
+                swellDepth.gain.value = 0.035;
+                swell.connect(swellDepth);
+                swellDepth.connect(waterGain.gain);
+
+                natureAudioContext = newContext;
+                natureMasterGain = master;
+                waterNoise.start();
+                swell.start();
+                ambientToggle.setAttribute('aria-pressed', 'true');
+                ambientToggle.textContent = '🔊 निसर्ग नाद चालू';
+                scheduleBirdChirp();
+            } catch (error) {
+                if (newContext && newContext.state !== 'closed') {
+                    newContext.close().catch(function(closeError) {
+                        console.warn('Could not close the failed nature audio context:', closeError);
+                    });
+                }
+                console.error('Could not start the creek and bird ambience:', error);
+                speakAndShow('निसर्गनाद सुरू करता आला नाही. कृपया पुन्हा प्रयत्न कर.');
+            }
+        };
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                if (quizModal.classList.contains('is-open')) window.closeNatureQuiz();
+                if (galleryPanel.classList.contains('is-open')) window.closeGallery();
+            }
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const delta = clock.getDelta();
+            const elapsed = clock.elapsedTime;
+            if (mixer) mixer.update(delta);
+            if (flamingoModel) {
+                speakingBlend += ((isSpeaking ? 1 : 0) - speakingBlend) * Math.min(1, delta * 4);
+                cheerBlend += ((elapsed < cheerUntil ? 1 : 0) - cheerBlend) * Math.min(1, delta * 5);
+                const breathing = 1 + Math.sin(elapsed * 0.75) * 0.003
+                    + Math.sin(elapsed * 8) * 0.035 * cheerBlend;
+                flamingoModel.scale.x = modelBaseScale * breathing;
+                flamingoModel.scale.z = modelBaseScale * breathing;
+            }
+            rippleMeshes.forEach(function(ripple) {
+                const phase = (elapsed * 0.08 + ripple.phase / (Math.PI * 2)) % 1;
+                ripple.mesh.scale.setScalar(0.55 + phase * 1.1);
+                ripple.mesh.material.opacity = (1 - phase) * 0.19;
+            });
+            const particleAttribute = particleGeometry.getAttribute('position');
+            particleMotion.forEach(function(particle, index) {
+                const offset = index * 3;
+                particleAttribute.array[offset] = particle.x + Math.sin(elapsed * 0.32 + particle.phase) * 0.03;
+                particleAttribute.array[offset + 1] = particle.y + Math.sin(elapsed * 0.4 + particle.phase) * 0.06;
+                particleAttribute.array[offset + 2] = particle.z + Math.cos(elapsed * 0.28 + particle.phase) * 0.025;
+            });
+            particleAttribute.needsUpdate = true;
+            animatedWings.forEach(function(part) {
+                const movement = part.amplitude * (1 + speakingBlend * 1.5 + cheerBlend * 3);
+                part.object.rotation[part.axis] = part.baseRotation + Math.sin(elapsed * 0.75 + part.phase) * movement;
+            });
+            animatedHeads.forEach(function(part) {
+                const nodAmount = part.amplitude * (0.2 + speakingBlend * 1.5);
+                const nodSpeed = 0.55 + speakingBlend * 1.35;
+                part.object.rotation[part.axis] = part.baseRotation + Math.sin(elapsed * nodSpeed + part.phase) * nodAmount;
+            });
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', function() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        });
+    </script>
+</body>
+</html>
